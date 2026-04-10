@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agai Actions · 08 · Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #1c1917;
+  --bg-nav:    #232120;
+  --bg-card:   #262320;
+  --bg-card2:  #2d2a27;
+  --bg-inset:  #1a1816;
+  --gold:      #c9a96e;
+  --gold-lt:   #dfc08a;
+  --gold-pale: #eedcb8;
+  --gold-glow: rgba(201,169,110,0.10);
+  --gold-line: rgba(201,169,110,0.22);
+  --text:      #f0e8da;
+  --text-2:    #cdc0a8;
+  --text-3:    #8a7d6e;
+  --text-4:    #4a443c;
+  --div:       rgba(255,255,255,0.06);
+  --r:         3px;
+}
+
+html { scroll-behavior: smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Montserrat',sans-serif; font-weight:300; font-size:13px; line-height:1.75; -webkit-font-smoothing:antialiased; min-height:100vh; }
+
+/* HEADER */
+.hdr { display:flex; align-items:center; justify-content:space-between; padding:15px 32px; border-bottom:1px solid var(--div); position:sticky; top:0; z-index:300; background:var(--bg); }
+.hdr-logo { font-size:10.5px; letter-spacing:.2em; color:var(--text-3); text-transform:uppercase; line-height:1.5; }
+.hdr-badge { font-size:10px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; border:1px solid var(--gold-line); padding:5px 14px; border-radius:var(--r); white-space:nowrap; }
+
+/* TABS */
+.nav-wrap { position:sticky; top:57px; z-index:200; background:var(--bg-nav); border-bottom:1px solid var(--div); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.nav-wrap::-webkit-scrollbar { display:none; }
+.nav { display:flex; padding:0 24px; min-width:max-content; }
+.tab { background:none; border:none; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--text-3); padding:16px 20px; cursor:pointer; white-space:nowrap; position:relative; transition:color .2s; }
+.tab::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:1.5px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .25s cubic-bezier(.4,0,.2,1); }
+.tab.on { color:var(--gold); }
+.tab.on::after { transform:scaleX(1); }
+.tab:hover:not(.on) { color:var(--text-2); }
+
+/* HERO */
+.hero { padding:56px 32px 48px; border-bottom:1px solid var(--div); background:var(--bg); }
+.eyebrow { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+.hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,7vw,56px); font-weight:300; line-height:1.1; color:var(--text); margin-bottom:20px; }
+.hero-title em { font-style:italic; color:var(--gold-lt); }
+.hero-desc { font-size:13px; color:var(--text-2); line-height:1.85; max-width:560px; }
+
+/* SECTIONS */
+.sec { display:none; padding:0 32px 72px; background:var(--bg); }
+.sec.on { display:block; animation:fadeUp .28s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);} }
+
+/* SEC HEADER */
+.sec-hd { padding:44px 0 28px; border-bottom:1px solid var(--div); margin-bottom:32px; }
+.sec-eye { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--text-4); margin-bottom:10px; }
+.sec-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:var(--text); line-height:1.15; }
+.sec-title em { font-style:italic; color:var(--gold-lt); }
+
+/* LIST CARD */
+.lc { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); padding:26px 28px; margin-bottom:10px; }
+.lc .lbl { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-3); margin-bottom:16px; }
+.lc ul { list-style:none; }
+.lc li { display:flex; gap:14px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--div); color:var(--text-2); font-size:13px; }
+.lc li:last-child { border:none; }
+.lc li::before { content:'—'; color:var(--gold); flex-shrink:0; font-size:11px; }
+.lc li strong { color:var(--text); font-weight:500; }
+
+/* 2-COL */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+@media(max-width:560px){ .two-col { grid-template-columns:1fr; } }
+.col-card { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); padding:24px 26px; }
+.col-title { font-size:10px; letter-spacing:.2em; text-transform:uppercase; margin-bottom:16px; }
+.col-title.green { color:#7fba8a; }
+.col-title.red { color:#c47a6e; }
+.col-card ul { list-style:none; }
+.col-card li { font-size:12.5px; color:var(--text-2); padding:6px 0; border-bottom:1px solid var(--div); display:flex; gap:12px; }
+.col-card li:last-child { border:none; }
+.col-card li::before { content:'·'; color:var(--gold); }
+
+/* BRAND CARDS */
+.brand-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:10px; }
+@media(max-width:600px){ .brand-grid { grid-template-columns:1fr; } }
+
+.brand { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); overflow:hidden; transition:border-color .2s; }
+.brand:hover { border-color:var(--gold-line); }
+.brand.priority { border-color:var(--gold-line); }
+.brand-top { padding:18px 22px 14px; border-bottom:1px solid var(--div); display:flex; justify-content:space-between; align-items:center; }
+.brand-name { font-size:14px; color:var(--text); font-weight:400; }
+.brand-tag { font-size:9px; letter-spacing:.16em; text-transform:uppercase; padding:3px 9px; border-radius:2px; }
+.brand-tag.mass { background:rgba(127,186,138,0.12); color:#7fba8a; border:1px solid rgba(127,186,138,0.2); }
+.brand-tag.mid { background:var(--gold-glow); color:var(--gold); border:1px solid var(--gold-line); }
+.brand-tag.premium { background:rgba(196,122,110,0.12); color:#d4a090; border:1px solid rgba(196,122,110,0.2); }
+.brand-tag.ultra { background:rgba(180,160,220,0.12); color:#c4aee0; border:1px solid rgba(180,160,220,0.2); }
+.brand-body { padding:16px 22px; }
+.brand-row { display:flex; justify-content:space-between; align-items:baseline; padding:6px 0; border-bottom:1px solid var(--div); font-size:12px; }
+.brand-row:last-child { border:none; }
+.brand-k { color:var(--text-3); }
+.brand-v { color:var(--text-2); }
+.brand-v.pos { color:#7fba8a; }
+.priority-badge { font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-top:10px; display:flex; align-items:center; gap:6px; }
+.priority-badge::before { content:'★'; font-size:10px; }
+
+/* TOP BRANDS HIGHLIGHT */
+.top-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
+@media(max-width:680px){ .top-grid { grid-template-columns:repeat(2,1fr); } }
+.top-brand { background:var(--bg-card); border:1px solid var(--gold-line); border-radius:var(--r); padding:20px 16px; text-align:center; }
+.top-brand-name { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:300; color:var(--gold-pale); margin-bottom:6px; line-height:1.2; }
+.top-brand-seg { font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.top-brand-margin { font-size:11px; color:var(--text-2); }
+
+/* MARGIN TABLE */
+.mt-wrap { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:10px; }
+.mt { width:100%; border-collapse:collapse; min-width:520px; }
+.mt th { padding:11px 18px; text-align:left; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-3); background:var(--bg-card2); border-bottom:1px solid var(--div); font-weight:500; white-space:nowrap; }
+.mt th:not(:first-child) { text-align:center; }
+.mt td { padding:10px 18px; font-size:12px; color:var(--text-2); border-bottom:1px solid var(--div); }
+.mt td:not(:first-child) { text-align:center; }
+.mt tr:last-child td { border:none; }
+.mt .seg { font-size:9px; letter-spacing:.14em; text-transform:uppercase; padding:2px 7px; border-radius:2px; display:inline-block; }
+.mt .seg.mass { background:rgba(127,186,138,0.12); color:#7fba8a; }
+.mt .seg.mid { background:var(--gold-glow); color:var(--gold); }
+.mt .seg.premium { background:rgba(196,122,110,0.12); color:#d4a090; }
+.mt .seg.ultra { background:rgba(180,160,220,0.12); color:#c4aee0; }
+.mt .priority-row td { background:var(--gold-glow); }
+.mt .priority-row td:first-child { color:var(--text); }
+.mt .brand-cell { display:flex; align-items:center; gap:8px; }
+.mt .star { color:var(--gold); font-size:10px; }
+
+/* LEVELS */
+.level { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); overflow:hidden; margin-bottom:8px; }
+.level-top { padding:16px 22px; background:var(--bg-card2); border-bottom:1px solid var(--div); display:flex; align-items:center; gap:14px; }
+.level-num { width:28px; height:28px; background:var(--gold-glow); border:1px solid var(--gold-line); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--gold); font-weight:600; flex-shrink:0; }
+.level-name { font-size:13px; color:var(--text); font-weight:400; }
+.level-sub { font-size:11px; color:var(--text-3); margin-top:2px; }
+.level-body { padding:18px 22px; }
+.level-desc { font-size:12.5px; color:var(--text-2); line-height:1.7; margin-bottom:14px; }
+.script-box { background:var(--bg-inset); border:1px solid var(--div); border-left:2px solid var(--gold); border-radius:var(--r); padding:14px 18px; font-size:12px; color:var(--text-2); font-style:italic; line-height:1.75; }
+
+/* STEPS */
+.steps-card { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); padding:26px 28px; margin-bottom:10px; }
+.steps-card .lbl { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-3); margin-bottom:18px; }
+.step { display:flex; gap:16px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--div); }
+.step:last-child { border:none; }
+.step-num { width:26px; height:26px; background:var(--gold-glow); border:1px solid var(--gold-line); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--gold); font-weight:600; flex-shrink:0; margin-top:1px; }
+.step-body strong { display:block; color:var(--text); font-weight:500; font-size:13px; margin-bottom:2px; }
+.step-body p { color:var(--text-2); font-size:12px; }
+
+/* INFO ROW */
+.ir-card { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); padding:24px 28px; margin-bottom:10px; }
+.ir-card .lbl { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--text-3); margin-bottom:16px; }
+.ir { display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--div); font-size:12.5px; }
+.ir:last-child { border:none; }
+.ir-k { color:var(--text-3); }
+.ir-v { color:var(--text-2); }
+
+/* CLIENT SCRIPT CARD */
+.script-card { background:var(--bg-card); border:1px solid var(--div); border-radius:var(--r); overflow:hidden; margin-bottom:10px; }
+.script-hd { padding:16px 22px; background:var(--bg-card2); border-bottom:1px solid var(--div); display:flex; align-items:center; gap:12px; }
+.script-icon { width:26px; height:26px; background:var(--gold-glow); border:1px solid var(--gold-line); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+.script-title { font-size:13px; color:var(--text); }
+.script-sub { font-size:11px; color:var(--text-3); margin-top:2px; }
+.script-body { padding:18px 22px; }
+.script-context { font-size:12px; color:var(--text-3); margin-bottom:12px; line-height:1.6; }
+.script-line { background:var(--bg-inset); border:1px solid var(--div); border-left:2px solid var(--gold); border-radius:var(--r); padding:14px 18px; font-size:12.5px; color:var(--text-2); font-style:italic; line-height:1.75; margin-bottom:8px; }
+.script-line:last-child { margin-bottom:0; }
+
+/* COMPETITIVE */
+.comp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
+@media(max-width:640px){ .comp-grid { grid-template-columns:1fr; } }
+.comp { background:var(--bg-card); border:1px solid var(--gold-line); border-radius:var(--r); padding:24px 20px; text-align:center; }
+.comp-icon { font-size:22px; margin-bottom:12px; opacity:.8; }
+.comp-title { font-size:12px; color:var(--text); font-weight:500; margin-bottom:8px; line-height:1.4; }
+.comp-desc { font-size:11.5px; color:var(--text-3); line-height:1.6; }
+
+/* RULE */
+.rule { background:var(--bg-card); border:1px solid var(--div); border-left:2px solid var(--gold); border-radius:var(--r); padding:24px 28px; margin-bottom:10px; }
+.rule p { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; color:var(--text); line-height:1.45; }
+.rule p em { font-style:italic; color:var(--gold-lt); }
+
+/* NOTE */
+.note { background:var(--bg-inset); border:1px solid var(--div); border-radius:var(--r); padding:16px 20px; margin-bottom:10px; }
+.note p { font-size:12px; color:var(--text-3); line-height:1.7; }
+.note p strong { color:var(--text-2); font-weight:500; }
+
+/* FINAL */
+.final { background:var(--bg-card); border:1px solid var(--gold-line); border-radius:var(--r); padding:48px 32px; text-align:center; margin-bottom:10px; }
+.final h2 { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:300; color:var(--text); margin-bottom:16px; line-height:1.2; }
+.final h2 em { font-style:italic; color:var(--gold-lt); }
+.final p { color:var(--text-2); font-size:12.5px; max-width:440px; margin:0 auto 8px; }
+.final-tag { display:inline-block; margin-top:20px; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-line); padding:7px 18px; border-radius:var(--r); }
+
+/* UP */
+.up { position:fixed; bottom:24px; right:24px; width:36px; height:36px; background:var(--bg-card); border:1px solid var(--gold-line); border-radius:var(--r); color:var(--gold); font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s; z-index:400; }
+.up.vis { opacity:1; pointer-events:auto; }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <span class="hdr-logo">Agai Actions · Brand Intelligence HQ</span>
+  <span class="hdr-badge">08 · Partners</span>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav">
+    <button class="tab on"  data-t="strategy">Стратегия</button>
+    <button class="tab"     data-t="top">Топ бренды</button>
+    <button class="tab"     data-t="brands">Все бренды</button>
+    <button class="tab"     data-t="margin">Таблица маржи</button>
+    <button class="tab"     data-t="discount">Скидка 40–50%</button>
+    <button class="tab"     data-t="client">Скрипт с клиентом</button>
+    <button class="tab"     data-t="purchase">Закупка</button>
+    <button class="tab"     data-t="samples">Образцы</button>
+    <button class="tab"     data-t="delay">Задержка поставки</button>
+    <button class="tab"     data-t="leftovers">Остатки</button>
+    <button class="tab"     data-t="relations">Отношения</button>
+    <button class="tab"     data-t="competitive">Vs магазин</button>
+    <button class="tab"     data-t="system">Система</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">Блок 08 · Стратегия работы с поставщиками</div>
+  <h1 class="hero-title">Partners — <em>Управление выбором</em></h1>
+  <p class="hero-desc">Agai Actions зарабатывает не только на установке, но и на материале. Компания не просто устанавливает обои — она управляет выбором клиента и зарабатывает на каждом рулоне.</p>
+</div>
+
+<!-- ══ СТРАТЕГИЯ ══ -->
+<section class="sec on" id="s-strategy">
+  <div class="sec-hd">
+    <div class="sec-eye">01 · Стратегия</div>
+    <h2 class="sec-title">Зачем нам <em>партнёры</em></h2>
+  </div>
+
+  <div class="lc">
+    <div class="lbl">Цели работы с поставщиками</div>
+    <ul>
+      <li>Получать цену <strong>20–50% ниже retail</strong></li>
+      <li>Увеличивать средний чек на каждом проекте</li>
+      <li>Контролировать выбор клиента в нужную сторону</li>
+      <li>Ускорять закрытие сделки через готовые решения</li>
+    </ul>
+  </div>
+
+  <div class="ir-card">
+    <div class="lbl">Целевая экономика</div>
+    <div class="ir"><span class="ir-k">Закупка ниже retail</span><span class="ir-v">20% – 50%</span></div>
+    <div class="ir"><span class="ir-k">Продажа клиенту выше закупки</span><span class="ir-v">+20% – 40%</span></div>
+    <div class="ir"><span class="ir-k">Работать минимум с поставщиками</span><span class="ir-v">5–10 брендов</span></div>
+  </div>
+
+  <div class="rule"><p>Компания не просто устанавливает обои — <em>компания управляет выбором и зарабатывает на материале</em></p></div>
+
+  <div class="lc">
+    <div class="lbl">Маржа создаётся на трёх уровнях</div>
+    <ul>
+      <li><strong>Материал</strong> — разница между закупкой и продажей клиенту</li>
+      <li><strong>Установка</strong> — работы бригады</li>
+      <li><strong>Полный пакет</strong> — комбинация материала + работы</li>
+    </ul>
+  </div>
+
+  <div class="lc">
+    <div class="lbl">Модель сотрудничества с каждым поставщиком</div>
+    <ul>
+      <li>Trade account — официальный профессиональный аккаунт</li>
+      <li>Персональный менеджер на стороне поставщика</li>
+      <li>Доступ к оптовым ценам</li>
+      <li>Быстрый заказ и приоритетная обработка</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ ТОП БРЕНДЫ ══ -->
+<section class="sec" id="s-top">
+  <div class="sec-hd">
+    <div class="sec-eye">02 · Приоритетные бренды</div>
+    <h2 class="sec-title">Топ 4 — <em>продвигать в первую очередь</em></h2>
+  </div>
+
+  <div class="top-grid">
+    <div class="top-brand">
+      <div class="top-brand-name">York</div>
+      <div class="top-brand-seg">Массовый · средний</div>
+      <div class="top-brand-margin">Скидка до 40%<br>Быстрая доставка<br>Большой выбор</div>
+    </div>
+    <div class="top-brand">
+      <div class="top-brand-name">Phillip Jeffries</div>
+      <div class="top-brand-seg">Премиум</div>
+      <div class="top-brand-margin">Скидка до 50%<br>Высокая маржа<br>Статусный бренд LA</div>
+    </div>
+    <div class="top-brand">
+      <div class="top-brand-name">Arte</div>
+      <div class="top-brand-seg">Премиум</div>
+      <div class="top-brand-margin">Скидка до 50%<br>Маржа +30–40%<br>Европейский дизайн</div>
+    </div>
+    <div class="top-brand">
+      <div class="top-brand-name">Cole & Son</div>
+      <div class="top-brand-seg">Премиум</div>
+      <div class="top-brand-margin">Скидка до 40%<br>Маржа +25–35%<br>Узнаваемый бренд</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>Почему именно эти 4:</strong> оптимальное соотношение маржи, скорости доставки и визуальной привлекательности для LA рынка. York закрывает массовый сегмент, остальные три — средний и премиум, где маржа максимальная.</p>
+  </div>
+
+  <div class="rule"><p>Чем выше бренд — <em>тем выше маржа и контроль клиента</em></p></div>
+</section>
+
+<!-- ══ ВСЕ БРЕНДЫ ══ -->
+<section class="sec" id="s-brands">
+  <div class="sec-hd">
+    <div class="sec-eye">03 · Все бренды</div>
+    <h2 class="sec-title">Полный <em>портфель</em></h2>
+  </div>
+
+  <div class="brand-grid">
+    <div class="brand priority">
+      <div class="brand-top">
+        <div class="brand-name">York Wallcoverings</div>
+        <span class="brand-tag mass">Массовый</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$80 – $200 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−25% до −40%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+20–30%</span></div>
+        <div class="priority-badge">Приоритетный бренд</div>
+      </div>
+    </div>
+    <div class="brand priority">
+      <div class="brand-top">
+        <div class="brand-name">Phillip Jeffries</div>
+        <span class="brand-tag premium">Премиум</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$200 – $500 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−30% до −50%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+25–35%</span></div>
+        <div class="priority-badge">Приоритетный бренд</div>
+      </div>
+    </div>
+    <div class="brand priority">
+      <div class="brand-top">
+        <div class="brand-name">Arte</div>
+        <span class="brand-tag premium">Премиум</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$250 – $600 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−30% до −50%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+30–40%</span></div>
+        <div class="priority-badge">Приоритетный бренд</div>
+      </div>
+    </div>
+    <div class="brand priority">
+      <div class="brand-top">
+        <div class="brand-name">Cole &amp; Son</div>
+        <span class="brand-tag premium">Премиум</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$150 – $300 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−25% до −40%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+25–35%</span></div>
+        <div class="priority-badge">Приоритетный бренд</div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="brand-top">
+        <div class="brand-name">Gallery Wallcoverings</div>
+        <span class="brand-tag mid">Средний</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$100 – $250 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−25% до −35%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+25–30%</span></div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="brand-top">
+        <div class="brand-name">Schumacher</div>
+        <span class="brand-tag premium">Премиум</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$200 – $600 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−30% до −50%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+30–40%</span></div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="brand-top">
+        <div class="brand-name">Rebel Walls</div>
+        <span class="brand-tag mid">Средний</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$150 – $350 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−20% до −30%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+25–35%</span></div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="brand-top">
+        <div class="brand-name">Murals Your Way</div>
+        <span class="brand-tag mid">Средний</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">Variable</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−20% до −35%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+30–40%</span></div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="brand-top">
+        <div class="brand-name">Milton &amp; King</div>
+        <span class="brand-tag mid">Средний</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">$100 – $250 / roll</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−25% до −40%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+25–30%</span></div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="brand-top">
+        <div class="brand-name">Zuber</div>
+        <span class="brand-tag ultra">Ультра-премиум</span>
+      </div>
+      <div class="brand-body">
+        <div class="brand-row"><span class="brand-k">Retail</span><span class="brand-v">Ultra premium</span></div>
+        <div class="brand-row"><span class="brand-k">Скидка закупки</span><span class="brand-v pos">−20% до −30%</span></div>
+        <div class="brand-row"><span class="brand-k">Наценка продажи</span><span class="brand-v pos">+40%+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ТАБЛИЦА МАРЖИ ══ -->
+<section class="sec" id="s-margin">
+  <div class="sec-hd">
+    <div class="sec-eye">04 · Таблица маржи</div>
+    <h2 class="sec-title">Ориентировочная <em>модель по брендам</em></h2>
+  </div>
+
+  <div class="mt-wrap">
+    <table class="mt">
+      <thead>
+        <tr>
+          <th>Бренд</th>
+          <th>Сегмент</th>
+          <th>Retail / roll</th>
+          <th>Скидка закупки</th>
+          <th>Наценка продажи</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="priority-row">
+          <td><div class="brand-cell"><span class="star">★</span> York Wallcoverings</div></td>
+          <td><span class="seg mass">Массовый</span></td>
+          <td>$80 – $200</td>
+          <td>−25% до −40%</td>
+          <td>+20–30%</td>
+        </tr>
+        <tr class="priority-row">
+          <td><div class="brand-cell"><span class="star">★</span> Phillip Jeffries</div></td>
+          <td><span class="seg premium">Премиум</span></td>
+          <td>$200 – $500</td>
+          <td>−30% до −50%</td>
+          <td>+25–35%</td>
+        </tr>
+        <tr class="priority-row">
+          <td><div class="brand-cell"><span class="star">★</span> Arte</div></td>
+          <td><span class="seg premium">Премиум</span></td>
+          <td>$250 – $600</td>
+          <td>−30% до −50%</td>
+          <td>+30–40%</td>
+        </tr>
+        <tr class="priority-row">
+          <td><div class="brand-cell"><span class="star">★</span> Cole &amp; Son</div></td>
+          <td><span class="seg premium">Премиум</span></td>
+          <td>$150 – $300</td>
+          <td>−25% до −40%</td>
+          <td>+25–35%</td>
+        </tr>
+        <tr>
+          <td>Gallery Wallcoverings</td>
+          <td><span class="seg mid">Средний</span></td>
+          <td>$100 – $250</td>
+          <td>−25% до −35%</td>
+          <td>+25–30%</td>
+        </tr>
+        <tr>
+          <td>Schumacher</td>
+          <td><span class="seg premium">Премиум</span></td>
+          <td>$200 – $600</td>
+          <td>−30% до −50%</td>
+          <td>+30–40%</td>
+        </tr>
+        <tr>
+          <td>Rebel Walls</td>
+          <td><span class="seg mid">Средний</span></td>
+          <td>$150 – $350</td>
+          <td>−20% до −30%</td>
+          <td>+25–35%</td>
+        </tr>
+        <tr>
+          <td>Murals Your Way</td>
+          <td><span class="seg mid">Средний</span></td>
+          <td>Variable</td>
+          <td>−20% до −35%</td>
+          <td>+30–40%</td>
+        </tr>
+        <tr>
+          <td>Milton &amp; King</td>
+          <td><span class="seg mid">Средний</span></td>
+          <td>$100 – $250</td>
+          <td>−25% до −40%</td>
+          <td>+25–30%</td>
+        </tr>
+        <tr>
+          <td>Zuber</td>
+          <td><span class="seg ultra">Ультра</span></td>
+          <td>Ultra premium</td>
+          <td>−20% до −30%</td>
+          <td>+40%+</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><p>★ — приоритетные бренды для активного продвижения. Цифры ориентировочные — зависят от уровня trade account и объёма закупок.</p></div>
+</section>
+
+<!-- ══ СКИДКА 40-50% ══ -->
+<section class="sec" id="s-discount">
+  <div class="sec-hd">
+    <div class="sec-eye">05 · Как получать скидку 40–50%</div>
+    <h2 class="sec-title">Четыре <em>уровня переговоров</em></h2>
+  </div>
+
+  <div class="level">
+    <div class="level-top">
+      <div class="level-num">1</div>
+      <div><div class="level-name">Базовый уровень</div><div class="level-sub">Всё так делают — получаешь 20–25%</div></div>
+    </div>
+    <div class="level-body">
+      <div class="level-desc">Просто зарегистрироваться в trade program бренда. Стандартная скидка для любого дизайнера или подрядчика.</div>
+    </div>
+  </div>
+
+  <div class="level">
+    <div class="level-top">
+      <div class="level-num">2</div>
+      <div><div class="level-name">Правильный уровень</div><div class="level-sub">Создаёшь конкуренцию — получаешь 30–35%</div></div>
+    </div>
+    <div class="level-body">
+      <div class="level-desc">Говоришь что работаешь с несколькими поставщиками, сравниваешь цены и просишь лучшее предложение.</div>
+      <div class="script-box">"We're comparing pricing across a few suppliers right now. What's the best trade pricing you can offer us?"</div>
+    </div>
+  </div>
+
+  <div class="level">
+    <div class="level-top">
+      <div class="level-num">3</div>
+      <div><div class="level-name">Профессиональный уровень</div><div class="level-sub">Позиционируешь себя как объёмного клиента — 35–45%</div></div>
+    </div>
+    <div class="level-body">
+      <div class="level-desc">Показываешь что ты стабильный партнёр с постоянным потоком заказов. Ключевые слова: регулярно, объём, долгосрочно.</div>
+      <div class="script-box">"We're working on multiple projects every month and we're looking to build a long-term relationship with a supplier we can consistently order from. What's the best pricing you can offer us if we bring volume through you?"</div>
+    </div>
+  </div>
+
+  <div class="level">
+    <div class="level-top">
+      <div class="level-num">4</div>
+      <div><div class="level-name">Самый сильный уровень</div><div class="level-sub">Показываешь альтернативу — 40–50%</div></div>
+    </div>
+    <div class="level-body">
+      <div class="level-desc">Не просишь скидку — показываешь что выбираешь поставщика. Ты уже получил 40% от другого — пусть матчат.</div>
+      <div class="script-box">"We currently have vendors offering us around 40% trade pricing. If you can match or get close, we'd be happy to move more of our orders through you."</div>
+    </div>
+  </div>
+
+  <div class="rule"><p>Не просить скидку — <em>показывать что ты выбираешь поставщика</em></p></div>
+</section>
+
+<!-- ══ СКРИПТ С КЛИЕНТОМ ══ -->
+<section class="sec" id="s-client">
+  <div class="sec-hd">
+    <div class="sec-eye">06 · Скрипт с клиентом</div>
+    <h2 class="sec-title">Как направить клиента к <em>нужному бренду</em></h2>
+  </div>
+
+  <div class="note" style="margin-bottom:20px;">
+    <p>Менеджер — не продавец, а <strong>эксперт-дизайнер</strong>. Клиент не должен чувствовать что его ведут к конкретному бренду. Он должен чувствовать что получает профессиональный совет.</p>
+  </div>
+
+  <div class="script-card">
+    <div class="script-hd">
+      <div class="script-icon">🎨</div>
+      <div><div class="script-title">Дизайнерский совет</div><div class="script-sub">Рекомендуем исходя из пространства клиента</div></div>
+    </div>
+    <div class="script-body">
+      <div class="script-context">Используй когда: клиент ещё не определился или говорит «покажите что-нибудь красивое»</div>
+      <div class="script-line">"Based on what you've described — the ceiling height, the natural light — I'd actually steer you toward [Arte / Cole & Son]. The texture and scale of their patterns work really well in spaces like yours. Let me show you a few options."</div>
+      <div class="script-line">"We work with 50+ brands, but honestly for your room I'd focus on two or three. These are the ones I think will look the best and photograph the most beautifully."</div>
+    </div>
+  </div>
+
+  <div class="script-card">
+    <div class="script-hd">
+      <div class="script-icon">🔒</div>
+      <div><div class="script-title">Эксклюзивность</div><div class="script-sub">Бренды которых нет в обычных магазинах</div></div>
+    </div>
+    <div class="script-body">
+      <div class="script-context">Используй когда: клиент говорит «я видел похожее на Amazon» или «могу сам купить»</div>
+      <div class="script-line">"What I'm showing you here isn't available in retail stores. These are trade-only collections — you can only access them through a professional like us. You won't find this on Amazon or at a local store."</div>
+    </div>
+  </div>
+
+  <div class="script-card">
+    <div class="script-hd">
+      <div class="script-icon">💰</div>
+      <div><div class="script-title">Цена ниже розницы</div><div class="script-sub">Покупать через нас выгоднее</div></div>
+    </div>
+    <div class="script-body">
+      <div class="script-context">Используй когда: клиент хочет понять почему не купить самому</div>
+      <div class="script-line">"Because we have a trade account with this brand, you're getting these at below retail pricing. If you walked into their showroom or ordered directly, you'd pay 20–30% more for the exact same roll."</div>
+    </div>
+  </div>
+
+  <div class="rule"><p>Клиент думает что выбирает — <em>но выбор управляется компанией</em></p></div>
+</section>
+
+<!-- ══ ЗАКУПКА ══ -->
+<section class="sec" id="s-purchase">
+  <div class="sec-hd">
+    <div class="sec-eye">07 · Стратегия закупки</div>
+    <h2 class="sec-title">Как и когда <em>заказывать</em></h2>
+  </div>
+
+  <div class="steps-card">
+    <div class="lbl">Приоритет выбора поставщика</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body"><strong>Наличие на складе</strong><p>Главный критерий. Если нет в наличии — риск задержки проекта.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body"><strong>Скорость доставки</strong><p>Клиент ждёт. Чем быстрее материал — тем быстрее деньги.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body"><strong>Цена</strong><p>Важна, но не главное. Задержка дороже скидки.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body"><strong>Визуал</strong><p>Насколько хорошо продаётся конкретная коллекция клиентам.</p></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-title green">Делать</div>
+      <ul>
+        <li>Проверять наличие до согласования с клиентом</li>
+        <li>Иметь 2–3 альтернативы на каждую позицию</li>
+        <li>Заказывать с запасом +1–2 рулона</li>
+        <li>Подтверждать дату доставки письменно</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-title red">Не делать</div>
+      <ul>
+        <li>Гнаться за брендом если нет на складе</li>
+        <li>Делать сложные поставки из-за рубежа без запаса времени</li>
+        <li>Заказывать встык без буферного времени</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule"><p>Скорость закрытия сделки <em>важнее идеального варианта</em></p></div>
+</section>
+
+<!-- ══ ОБРАЗЦЫ ══ -->
+<section class="sec" id="s-samples">
+  <div class="sec-hd">
+    <div class="sec-eye">08 · Работа с образцами</div>
+    <h2 class="sec-title">Образцы должны <em>продавать</em></h2>
+  </div>
+
+  <div class="ir-card">
+    <div class="lbl">Стратегия набора</div>
+    <div class="ir"><span class="ir-k">Базовый набор</span><span class="ir-v">20–50 образцов</span></div>
+    <div class="ir"><span class="ir-k">Под конкретный проект</span><span class="ir-v">Заказывать дополнительно</span></div>
+    <div class="ir"><span class="ir-k">Хранение</span><span class="ir-v">Избегать лишнего — только рабочие позиции</span></div>
+  </div>
+
+  <div class="lc">
+    <div class="lbl">Обязательные категории в наборе</div>
+    <ul>
+      <li><strong>Нейтральные текстуры</strong> — для спален, гостиных, офисов</li>
+      <li><strong>Премиальные варианты</strong> — Phillip Jeffries, Arte, Cole & Son — для апсейла</li>
+      <li><strong>Трендовые паттерны</strong> — то что хорошо продаётся прямо сейчас</li>
+    </ul>
+  </div>
+
+  <div class="lc">
+    <div class="lbl">Как использовать образцы на выезде</div>
+    <ul>
+      <li>Всегда начинать с 2–3 вариантов под пространство клиента — не со всего набора</li>
+      <li>Приносить один приоритетный бренд заранее отобранным</li>
+      <li>Прикладывать к стене, мебели, освещению — давать почувствовать</li>
+      <li>Называть бренд — это добавляет статус и оправдывает цену</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ ЗАДЕРЖКА ПОСТАВКИ ══ -->
+<section class="sec" id="s-delay">
+  <div class="sec-hd">
+    <div class="sec-eye">09 · Задержка поставки</div>
+    <h2 class="sec-title">Что делать когда <em>поставка срывается</em></h2>
+  </div>
+
+  <div class="steps-card">
+    <div class="lbl">Алгоритм действий</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body"><strong>Узнал о задержке — сразу звони клиенту</strong><p>Не ждать последнего момента. Клиент ценит честность раньше, чем сюрприз в день установки.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body"><strong>Приготовить альтернативу до звонка</strong><p>Найти 2–3 похожих варианта в наличии прежде чем сообщать плохие новости. Приходить с решением, не с проблемой.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body"><strong>Предложить выбор</strong><p>Подождать оригинал (если срок приемлемый) или выбрать альтернативу и двигаться быстрее. Решение за клиентом.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body"><strong>Зафиксировать новые сроки письменно</strong><p>Обновить договор или отправить подтверждение в мессенджере. Никаких устных договорённостей по изменениям.</p></div>
+    </div>
+  </div>
+
+  <div class="script-card">
+    <div class="script-hd">
+      <div class="script-icon">📞</div>
+      <div><div class="script-title">Скрипт звонка клиенту</div><div class="script-sub">Как сообщить о задержке правильно</div></div>
+    </div>
+    <div class="script-body">
+      <div class="script-line">"Hey [Name], I wanted to reach out right away — I just got an update from our supplier that the [brand] order is running about [X] days behind. I've already pulled three alternatives that are very similar in look and in stock right now. Can I send you photos? I want to make sure we keep your project on schedule."</div>
+    </div>
+  </div>
+
+  <div class="rule"><p>Приходить к клиенту с <em>решением, а не с проблемой</em></p></div>
+</section>
+
+<!-- ══ ОСТАТКИ ══ -->
+<section class="sec" id="s-leftovers">
+  <div class="sec-hd">
+    <div class="sec-eye">10 · Остатки после проекта</div>
+    <h2 class="sec-title">Что делать с <em>лишними рулонами</em></h2>
+  </div>
+
+  <div class="steps-card">
+    <div class="lbl">Алгоритм по остаткам</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body"><strong>Предложить клиенту оставить себе</strong><p>Рекомендуем всегда. Остатки нужны для ремонта — если через год повредят стену, понадобится точно такой же рулон.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body"><strong>Если клиент не хочет — забираем мы</strong><p>Возврат поставщику мы не делаем — это не наша практика. Берём остатки себе.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body"><strong>Пробуем вернуть в магазин</strong><p>Если бренд позволяет — пробуем сдать обратно в розничный магазин. Зависит от политики конкретного поставщика.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body"><strong>Продаём через e-commerce</strong><p>Остатки хорошего бренда — готовый товар для онлайн-продажи. Закупка уже оплачена — всё что получим сверху чистая маржа.</p></div>
+    </div>
+  </div>
+
+  <div class="script-card">
+    <div class="script-hd">
+      <div class="script-icon">💬</div>
+      <div><div class="script-title">Что говорить клиенту об остатках</div><div class="script-sub">Рекомендуем оставить — это в его интересах</div></div>
+    </div>
+    <div class="script-body">
+      <div class="script-line">"I'd actually recommend keeping the extra rolls. Wallpaper dye lots change between production runs — if you ever need to patch a section in a year or two, you won't be able to find an exact match. These are your insurance."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ОТНОШЕНИЯ ══ -->
+<section class="sec" id="s-relations">
+  <div class="sec-hd">
+    <div class="sec-eye">11 · Как строить отношения</div>
+    <h2 class="sec-title">Лояльность даёт <em>лучшие цены</em></h2>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-title green">Делать</div>
+      <ul>
+        <li>Работать через одного персонального менеджера</li>
+        <li>Давать объём — регулярные заказы</li>
+        <li>Быстро принимать решения по заказу</li>
+        <li>Платить вовремя без задержек</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-title red">Не делать</div>
+      <ul>
+        <li>Прыгать между поставщиками без причины</li>
+        <li>Работать разово — без системы</li>
+        <li>Вести себя как мелкий случайный клиент</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <p>Поставщик видит тебя как <strong>объёмного партнёра</strong> — не как разового покупателя. Чем больше ты покупаешь через одного менеджера, тем лучше условия он может пробить для тебя внутри компании.</p>
+  </div>
+
+  <div class="rule"><p>Лояльность и объём — <em>единственный путь к скидке 50%</em></p></div>
+</section>
+
+<!-- ══ VS МАГАЗИН ══ -->
+<section class="sec" id="s-competitive">
+  <div class="sec-hd">
+    <div class="sec-eye">12 · Почему через нас, а не в магазине</div>
+    <h2 class="sec-title">Три аргумента <em>которые закрывают вопрос</em></h2>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp">
+      <div class="comp-icon">💰</div>
+      <div class="comp-title">Цена ниже розницы</div>
+      <div class="comp-desc">Trade account даёт доступ к ценам на 20–30% ниже чем в любом розничном магазине или на Amazon. Клиент платит меньше за тот же рулон.</div>
+    </div>
+    <div class="comp">
+      <div class="comp-icon">🔒</div>
+      <div class="comp-title">Эксклюзивные бренды</div>
+      <div class="comp-desc">Коллекции Phillip Jeffries, Arte, Cole & Son — trade-only. Их нет в открытой рознице. Единственный способ получить — через профессионала с trade account.</div>
+    </div>
+    <div class="comp">
+      <div class="comp-icon">🎯</div>
+      <div class="comp-title">Полный сервис</div>
+      <div class="comp-desc">Клиент получает не просто рулон — а подбор под пространство, доставку, подготовку стен и установку. Всё под ключ. Магазин этого не даст.</div>
+    </div>
+  </div>
+
+  <div class="script-card">
+    <div class="script-hd">
+      <div class="script-icon">🛒</div>
+      <div><div class="script-title">Если клиент говорит «я сам куплю на Amazon»</div><div class="script-sub">Закрываем возражение одной фразой</div></div>
+    </div>
+    <div class="script-body">
+      <div class="script-line">"You could, but you'd pay more and you'd miss out on the trade collections that actually look better. The brands we work with don't sell retail — and because we order in volume, your price through us is lower than anything you'll find online. Plus we handle everything — you don't have to worry about dye lots, quantities, or delivery timing."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ СИСТЕМА ══ -->
+<section class="sec" id="s-system">
+  <div class="sec-hd">
+    <div class="sec-eye">13 · Система работы</div>
+    <h2 class="sec-title">Каждый проект — <em>один процесс</em></h2>
+  </div>
+
+  <div class="steps-card" style="margin-bottom:10px;">
+    <div class="lbl">5 шагов каждого проекта</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body"><strong>Подбор обоев</strong><p>Менеджер направляет выбор клиента к приоритетным брендам через дизайнерский совет и образцы.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body"><strong>Согласование с клиентом</strong><p>Финальный выбор бренда, артикула, количества рулонов. Фиксируется письменно в договоре.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body"><strong>Заказ у поставщика</strong><p>Проверить наличие → заказать с запасом +1–2 рулона → подтвердить дату доставки.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body"><strong>Доставка и проверка</strong><p>Проверить соответствие артикула и дай-лота при получении. До выезда бригады.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body"><strong>Установка и закрытие</strong><p>Бригада устанавливает. Остатки — предложить клиенту оставить. Проект закрыт.</p></div>
+    </div>
+  </div>
+
+  <div class="final">
+    <h2>Agai Actions — <em>управляет выбором</em></h2>
+    <p>Клиент думает что выбирает — но выбор управляется компанией.</p>
+    <p>Работать с 5–10 поставщиками · trade условия · скидки до 50% · зарабатывать на материале.</p>
+    <div class="final-tag">Material · Install · Full Package</div>
+  </div>
+</section>
+
+<button class="up" id="up">↑</button>
+
+<script>
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+      btn.classList.add('on');
+      document.getElementById('s-' + btn.dataset.t).classList.add('on');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  const upBtn = document.getElementById('up');
+  window.addEventListener('scroll', () => upBtn.classList.toggle('vis', scrollY > 260));
+  upBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
